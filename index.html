@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>المواظبة الشهرية</title>
+<meta name="theme-color" content="#0EA5E9" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="المواظبة" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2F8FF;
+    --white:#FFFFFF;
+    --sky-50:#EFF8FF;
+    --sky-100:#E0F2FE;
+    --sky-200:#BAE6FD;
+    --sky-300:#7DD3FC;
+    --sky-400:#38BDF8;
+    --sky-500:#0EA5E9;
+    --sky-600:#0284C7;
+    --blue-text:#0C2D48;
+    --blue-mid:#14507A;
+    --blue-soft:#3A7CA5;
+    --muted:#6B8CA3;
+    --line:#DCEEFF;
+    --success:#0E9F6E;
+    --warning:#D97706;
+    --danger:#DC2626;
+    --radius:22px;
+    --shadow:0 10px 30px rgba(14,165,233,.10), 0 2px 8px rgba(12,45,72,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:var(--bg)}
+  body{
+    margin:0;
+    font-family:"Tajawal", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    background:
+      radial-gradient(600px 300px at 100% -50px, #BAE6FD55, transparent 60%),
+      radial-gradient(500px 260px at 0% 10%, #E0F2FE, transparent 60%),
+      var(--bg);
+    color:var(--blue-text);
+    min-height:100dvh;
+  }
+  button, input{min-height:52px}
+  .app{
+    max-width:480px;
+    margin:0 auto;
+    min-height:100dvh;
+    background:var(--white);
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 0 0 1px #E6F2FB, 0 20px 50px rgba(2,132,199,.08);
+  }
+  @media(min-width:520px){
+    .app{margin:18px auto; min-height:calc(100dvh - 36px); border-radius:32px; overflow:hidden}
+    body{padding:0 12px}
+  }
+
+  /* Header */
+  header{
+    background:linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 58%, #A5DDFB 100%);
+    padding: calc(18px + env(safe-area-inset-top)) 20px 22px;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:""; position:absolute; width:220px; height:220px; border-radius:50%;
+    background:rgba(255,255,255,.45); left:-70px; bottom:-130px;
+  }
+  header::before{
+    content:""; position:absolute; width:140px; height:140px; border-radius:50%;
+    background:rgba(255,255,255,.35); right:36px; top:-70px;
+  }
+  .header-top{
+    position:relative; z-index:1;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .badge{
+    background:#FFFFFF; color:var(--sky-600);
+    font-size:12px; font-weight:800; letter-spacing:.2px;
+    padding:7px 10px; border-radius:999px; border:1px solid #FFFFFF;
+    box-shadow:0 4px 14px rgba(2,132,199,.12);
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .badge i{width:7px;height:7px;background:#22C55E;border-radius:50%;display:block}
+  .icon-btn{
+    width:44px;height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.9);
+    background:rgba(255,255,255,.85); display:grid; place-items:center; font-size:20px; color:var(--blue-mid);
+    cursor:pointer;
+  }
+  h1{
+    position:relative; z-index:1;
+    margin:18px 0 4px; font-size:34px; line-height:1.1; font-weight:900; color:#082F49; letter-spacing:-.5px;
+  }
+  .subtitle{
+    position:relative; z-index:1;
+    margin:0; color:#14507A; font-size:15px; font-weight:500; line-height:1.6;
+  }
+  .header-stats{
+    position:relative; z-index:1;
+    display:flex; gap:10px; margin-top:18px;
+  }
+  .hstat{
+    flex:1; background:rgba(255,255,255,.92); border:1px solid #FFFFFF;
+    border-radius:16px; padding:10px 12px; text-align:center;
+  }
+  .hstat b{display:block; font-size:13px; color:var(--blue-text)}
+  .hstat span{font-size:11px; color:var(--muted); font-weight:700}
+
+  main{padding:18px 16px calc(20px + env(safe-area-inset-bottom)); flex:1}
+
+  .section-label{
+    display:flex; align-items:center; justify-content:space-between; margin:4px 4px 10px;
+  }
+  .section-label h2{margin:0; font-size:15px; font-weight:800; color:var(--blue-text)}
+  .section-label span{font-size:12px; color:var(--muted); font-weight:700}
+
+  .card{
+    background:var(--white);
+    border:1.5px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    box-shadow:var(--shadow);
+    margin-bottom:16px;
+  }
+
+  .field{margin-bottom:14px}
+  .field:last-of-type{margin-bottom:0}
+  .field label{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:15px; font-weight:800; color:var(--blue-text); margin-bottom:8px; padding-inline:2px;
+  }
+  .field label small{font-size:11px; color:var(--sky-600); background:var(--sky-100); padding:3px 7px; border-radius:999px; font-weight:800}
+  .input-wrap{
+    display:flex; align-items:center; gap:0;
+    background:#F8FCFF; border:1.8px solid var(--line); border-radius:16px; overflow:hidden;
+    transition:.2s;
+  }
+  .input-wrap:focus-within{border-color:var(--sky-400); background:#fff; box-shadow:0 0 0 4px #E0F2FE}
+  .input-wrap .ico{
+    width:48px; height:54px; display:grid; place-items:center; font-size:20px; background:var(--sky-100); flex-shrink:0;
+  }
+  .input-wrap input{
+    flex:1; border:0; outline:0; background:transparent;
+    font-family:inherit; font-size:20px; font-weight:800; color:var(--blue-text);
+    padding:0 12px; text-align:center; min-width:0;
+  }
+  .input-wrap input::placeholder{color:#B9D2E2; font-weight:500; font-size:16px}
+  .input-wrap .unit{
+    font-size:12px; font-weight:800; color:var(--muted); padding-inline:10px; white-space:nowrap;
+  }
+  .hint{font-size:12px; color:var(--muted); margin-top:6px; padding-inline:4px; line-height:1.5}
+
+  .actions{display:flex; gap:10px; margin-top:16px}
+  .btn-calc{
+    flex:1;
+    border:0; cursor:pointer;
+    background:linear-gradient(180deg, var(--sky-400), var(--sky-500));
+    color:#fff;
+    border-radius:16px;
+    padding:14px 16px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;
+    box-shadow:0 10px 20px rgba(14,165,233,.28), inset 0 1px 0 rgba(255,255,255,.4);
+    transition:.15s;
+  }
+  .btn-calc:active{transform:scale(.98)}
+  .btn-calc .en{font-size:19px; font-weight:900; letter-spacing:1.2px}
+  .btn-calc .ar{font-size:12px; font-weight:700; opacity:.95; margin-top:5px; letter-spacing:0}
+  .btn-clear{
+    width:58px; border-radius:16px; border:1.5px solid var(--line); background:#F8FCFF;
+    font-size:20px; cursor:pointer; color:var(--blue-mid);
+  }
+  .btn-clear:active{background:var(--sky-100)}
+
+  .error{
+    display:none; margin-top:12px; background:#FEF2F2; border:1px solid #FECACA; color:#991B1B;
+    padding:10px 12px; border-radius:12px; font-size:13px; font-weight:700; line-height:1.6;
+  }
+  .error.show{display:block}
+
+  /* Results */
+  .results-card{padding:0; overflow:hidden}
+  .results-head{
+    background:var(--sky-50); border-bottom:1px solid var(--line);
+    padding:14px 16px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .results-head h2{margin:0; font-size:15px; font-weight:900}
+  .results-head span{font-size:11px; font-weight:800; color:var(--sky-600); background:#fff; border:1px solid var(--line); padding:5px 8px; border-radius:999px}
+
+  .result-row{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:14px 16px; border-bottom:1px dashed #E6F0F8;
+  }
+  .result-row:last-child{border-bottom:0}
+  .result-row .rlabel{font-size:14px; font-weight:700; color:var(--blue-mid); line-height:1.4}
+  .result-row .rlabel small{display:block; font-size:11px; color:var(--muted); font-weight:600; margin-top:2px}
+  .rvalue{
+    min-width:96px; text-align:center;
+    background:#F0F9FF; border:1.5px solid var(--sky-200); color:var(--blue-text);
+    font-size:20px; font-weight:900; padding:10px 10px; border-radius:14px; line-height:1;
+  }
+  .rvalue.empty{color:#A8C2D3; font-size:16px}
+
+  .percent-area{
+    padding:16px; background:linear-gradient(180deg,#fff, #F8FCFF);
+    display:flex; gap:16px; align-items:center;
+  }
+  .ring-wrap{width:118px; height:118px; position:relative; flex-shrink:0; margin-inline:auto}
+  .ring-wrap svg{width:118px;height:118px; transform:rotate(-90deg)}
+  .ring-bg{fill:none; stroke:#E0F2FE; stroke-width:10}
+  .ring-fg{fill:none; stroke:url(#grad); stroke-width:10; stroke-linecap:round; stroke-dasharray:289; stroke-dashoffset:289; transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1)}
+  .ring-center{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center}
+  .ring-center b{font-size:24px; line-height:1; color:var(--blue-text)}
+  .ring-center b small{font-size:14px; color:#E11D48}
+  .ring-center span{font-size:11px; color:var(--muted); font-weight:800; margin-top:4px}
+  .percent-info{flex:1}
+  .percent-info h3{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.4}
+  .percent-info p{margin:0; font-size:13px; line-height:1.7; color:var(--muted)}
+  .status-pill{display:inline-flex; margin-top:10px; padding:6px 10px; border-radius:999px; font-size:12px; font-weight:800; background:var(--sky-100); color:var(--sky-600)}
+  .status-pill.good{background:#DCFCE7; color:#15803D}
+  .status-pill.mid{background:#FEF3C7; color:#92400E}
+  .status-pill.low{background:#FEE2E2; color:#991B1B}
+
+  .bar{height:10px; background:#E0F2FE; border-radius:999px; overflow:hidden; margin:0 16px 16px}
+  .bar i{display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--sky-400), var(--sky-600)); border-radius:999px; transition:width .7s ease}
+
+  .formula{
+    background:#082F49; color:#E0F2FE; border-radius:18px; padding:14px 16px;
+    display:flex; gap:12px; align-items:flex-start;
+  }
+  .formula .ficon{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:18px;flex-shrink:0}
+  .formula p{margin:0; font-size:13px; line-height:1.8}
+  .formula b{color:#fff}
+  .formula code{direction:ltr; display:inline-block; background:rgba(255,255,255,.1); padding:1px 6px; border-radius:6px; font-size:12px}
+
+  footer{text-align:center; padding:4px 16px 8px; color:var(--muted); font-size:12px; font-weight:600; line-height:1.6}
+
+  @media(max-width:360px){
+    h1{font-size:29px}
+    .percent-area{flex-direction:column; text-align:center}
+    .percent-info{text-align:center}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="header-top">
+      <span class="badge"><i></i> جاهز للحساب</span>
+      <button class="icon-btn" id="resetTop" aria-label="إعادة تعيين">↺</button>
+    </div>
+    <h1>المواظبة الشهرية</h1>
+    <p class="subtitle">احسب مجموع أيام الدراسة والحضور والنسبة المئوية الشهرية للحضور في ثوانٍ — بنفس طريقة دفتر المواظبة.</p>
+    <div class="header-stats">
+      <div class="hstat"><b>أنصاف الأيام</b><span>وحدة الحساب</span></div>
+      <div class="hstat"><b>النسبة %</b><span>نتيجة فورية</span></div>
+      <div class="hstat"><b>للقسم الواحد</b><span>شهرياً</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-label">
+      <h2>بيانات الشهر</h2>
+      <span>املأ الحقول الثلاثة</span>
+    </div>
+
+    <section class="card" aria-label="مدخلات الحساب">
+      <div class="field">
+        <label for="halfDays">عدد أنصاف أيام الدراسة: <small>لكل تلميذ</small></label>
+        <div class="input-wrap">
+          <span class="ico">📅</span>
+          <input id="halfDays" type="number" inputmode="decimal" min="0" step="0.5" placeholder="مثال: 44" autocomplete="off">
+          <span class="unit">نصف يوم</span>
+        </div>
+        <p class="hint">عدد أنصاف أيام الدراسة الفعلية خلال الشهر (صباحاً ومساءً).</p>
+      </div>
+
+      <div class="field">
+        <label for="students">عدد التلاميذ: <small>المسجلون</small></label>
+        <div class="input-wrap">
+          <span class="ico">👥</span>
+          <input id="students" type="number" inputmode="numeric" min="0" step="1" placeholder="مثال: 32" autocomplete="off">
+          <span class="unit">تلميذ</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="absences">مجموع غياب الشهر: <small>بأنصاف الأيام</small></label>
+        <div class="input-wrap">
+          <span class="ico">📝</span>
+          <input id="absences" type="number" inputmode="decimal" min="0" step="0.5" placeholder="مثال: 18" autocomplete="off">
+          <span class="unit">نصف يوم</span>
+        </div>
+        <p class="hint">مجموع كل غيابات تلاميذ القسم خلال الشهر، محسوباً بأنصاف الأيام.</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn-calc" id="calcBtn" type="button">
+          <span class="en">CALCULER</span>
+          <span class="ar">احسب النسبة الآن</span>
+        </button>
+        <button class="btn-clear" id="clearBtn" type="button" aria-label="مسح الكل" title="مسح">✕</button>
+      </div>
+
+      <div class="error" id="errorBox" role="alert"></div>
+    </section>
+
+    <div class="section-label">
+      <h2>النتيجة</h2>
+      <span id="resultHint">اضغط CALCULER لعرضها</span>
+    </div>
+
+    <section class="card results-card" aria-label="نتائج الحساب">
+      <div class="results-head">
+        <h2>ملخص المواظبة</h2>
+        <span>شهري</span>
+      </div>
+
+      <div class="result-row">
+        <div class="rlabel">مجموع أنصاف أيام الدراسة<small>أنصاف أيام الدراسة × عدد التلاميذ</small></div>
+        <div class="rvalue empty" id="totalStudy">—</div>
+      </div>
+
+      <div class="result-row">
+        <div class="rlabel">مجموع أنصاف أيام الحضور<small>مجموع الدراسة − مجموع الغياب</small></div>
+        <div class="rvalue empty" id="totalPresence">—</div>
+      </div>
+
+      <div class="percent-area">
+        <div class="ring-wrap" aria-hidden="true">
+          <svg viewBox="0 0 110 110">
+            <defs>
+              <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#0284C7"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="55" cy="55" r="46"></circle>
+            <circle class="ring-fg" id="ringFg" cx="55" cy="55" r="46"></circle>
+          </svg>
+          <div class="ring-center">
+            <b><span id="percentRing">—</span><small id="percentRingSign" style="display:none">%</small></b>
+            <span>الحضور</span>
+          </div>
+        </div>
+        <div class="percent-info">
+          <h3>النسبة المئوية الشهرية للحضور</h3>
+          <p id="percentText">ستظهر النسبة هنا بعد الحساب. كلما اقتربت من 100% كانت المواظبة أفضل.</p>
+          <span class="status-pill" id="statusPill">في انتظار الحساب</span>
+        </div>
+      </div>
+
+      <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+
+      <div class="result-row" style="background:#F8FCFF">
+        <div class="rlabel">النسبة المئوية الشهرية للحضور<small>النتيجة النهائية الرسمية</small></div>
+        <div class="rvalue" id="percentBox" style="background:#fff; border-color:var(--sky-400); color:#0284C7">— %</div>
+      </div>
+    </section>
+
+    <div class="formula">
+      <div class="ficon">ƒx</div>
+      <p><b>طريقة الحساب:</b><br>
+      مجموع الدراسة = أنصاف أيام الدراسة × عدد التلاميذ<br>
+      مجموع الحضور = مجموع الدراسة − مجموع الغياب<br>
+      النسبة = <code>( الحضور ÷ الدراسة ) × 100</code>
+      </p>
+    </div>
+
+    <footer>مصممة للآيفون — تعمل بدون إنترنت بعد فتحها، ولا تُحفظ أي بيانات خارج جهازك.</footer>
+  </main>
+</div>
+
+<script>
+  var halfDaysEl = document.getElementById('halfDays');
+  var studentsEl = document.getElementById('students');
+  var absencesEl = document.getElementById('absences');
+  var totalStudyEl = document.getElementById('totalStudy');
+  var totalPresenceEl = document.getElementById('totalPresence');
+  var percentBoxEl = document.getElementById('percentBox');
+  var percentRingEl = document.getElementById('percentRing');
+  var percentRingSignEl = document.getElementById('percentRingSign');
+  var percentTextEl = document.getElementById('percentText');
+  var statusPillEl = document.getElementById('statusPill');
+  var ringFg = document.getElementById('ringFg');
+  var barFill = document.getElementById('barFill');
+  var errorBox = document.getElementById('errorBox');
+  var resultHint = document.getElementById('resultHint');
+
+  function normalizeNum(v){
+    if(v === null || v === undefined) return NaN;
+    var s = String(v).trim()
+      .replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+      .replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
+      .replace(',', '.');
+    if(s === '') return NaN;
+    return parseFloat(s);
+  }
+  function fmt(n){
+    if(Number.isInteger(n)) return n.toLocaleString('en-US');
+    return n.toLocaleString('en-US', {minimumFractionDigits:1, maximumFractionDigits:2});
+  }
+  function fmtPct(n){
+    return n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function showError(msg){
+    errorBox.textContent = msg;
+    errorBox.classList.add('show');
+  }
+  function hideError(){ errorBox.classList.remove('show'); errorBox.textContent=''; }
+
+  function calculate(){
+    hideError();
+    var halfDays = normalizeNum(halfDaysEl.value);
+    var students = normalizeNum(studentsEl.value);
+    var absences = normalizeNum(absencesEl.value);
+
+    if(isNaN(halfDays) || isNaN(students) || isNaN(absences)){
+      showError('المرجو ملء الحقول الثلاثة كلها قبل الحساب: أنصاف أيام الدراسة، عدد التلاميذ، ومجموع غياب الشهر.');
+      return;
+    }
+    if(halfDays < 0 || students < 0 || absences < 0){
+      showError('الأعداد لا يمكن أن تكون سالبة. المرجو تصحيح الأرقام ثم إعادة الحساب.');
+      return;
+    }
+    if(students === 0 || halfDays === 0){
+      showError('عدد التلاميذ وعدد أنصاف أيام الدراسة يجب أن يكونا أكبر من صفر لحساب النسبة.');
+      return;
+    }
+
+    var totalStudy = halfDays * students;
+    if(absences > totalStudy){
+      showError('مجموع الغياب ('+ fmt(absences) +') أكبر من مجموع أنصاف أيام الدراسة ('+ fmt(totalStudy) +'). المرجو مراجعة الأرقام.');
+      return;
+    }
+    var totalPresence = totalStudy - absences;
+    var percent = totalStudy > 0 ? (totalPresence / totalStudy) * 100 : 0;
+    if(percent < 0) percent = 0;
+    if(percent > 100) percent = 100;
+
+    totalStudyEl.textContent = fmt(totalStudy);
+    totalStudyEl.classList.remove('empty');
+    totalPresenceEl.textContent = fmt(totalPresence);
+    totalPresenceEl.classList.remove('empty');
+    percentBoxEl.textContent = fmtPct(percent) + ' %';
+    percentRingEl.textContent = fmtPct(percent);
+    percentRingSignEl.style.display = 'inline';
+
+    // Ring: circumference = 2πr ≈ 289 for r=46
+    var offset = 289 - (289 * percent / 100);
+    ringFg.style.strokeDashoffset = offset;
+    barFill.style.width = percent + '%';
+
+    resultHint.textContent = 'تم الحساب بنجاح';
+
+    statusPillEl.className = 'status-pill';
+    if(percent >= 95){
+      statusPillEl.textContent = 'ممتازة — مواظبة عالية جداً';
+      statusPillEl.classList.add('good');
+      percentTextEl.textContent = 'نسبة حضور ممتازة هذا الشهر. الغياب قليل جداً مقارنة بأيام الدراسة.';
+    } else if(percent >= 90){
+      statusPillEl.textContent = 'جيدة جداً';
+      statusPillEl.classList.add('good');
+      percentTextEl.textContent = 'نسبة حضور جيدة جداً. استمر في متابعة الغياب للحفاظ على هذا المستوى.';
+    } else if(percent >= 80){
+      statusPillEl.textContent = 'متوسطة — تحتاج متابعة';
+      statusPillEl.classList.add('mid');
+      percentTextEl.textContent = 'النسبة مقبولة لكن الغياب ملحوظ هذا الشهر. يُنصح بمتابعة أسباب الغياب.';
+    } else {
+      statusPillEl.textContent = 'منخفضة — تنبيه';
+      statusPillEl.classList.add('low');
+      percentTextEl.textContent = 'نسبة الحضور منخفضة. مجموع الغياب مرتفع مقارنة بمجموع أيام الدراسة.';
+    }
+
+    // Scroll results into view on iPhone
+    setTimeout(function(){
+      document.querySelector('.results-card').scrollIntoView({behavior:'smooth', block:'nearest'});
+    }, 80);
+  }
+
+  function clearAll(){
+    halfDaysEl.value=''; studentsEl.value=''; absencesEl.value='';
+    totalStudyEl.textContent='—'; totalStudyEl.classList.add('empty');
+    totalPresenceEl.textContent='—'; totalPresenceEl.classList.add('empty');
+    percentBoxEl.textContent='— %';
+    percentRingEl.textContent='—';
+    percentRingSignEl.style.display='none';
+    ringFg.style.strokeDashoffset=289;
+    barFill.style.width='0%';
+    statusPillEl.textContent='في انتظار الحساب';
+    statusPillEl.className='status-pill';
+    percentTextEl.textContent='ستظهر النسبة هنا بعد الحساب. كلما اقتربت من 100% كانت المواظبة أفضل.';
+    resultHint.textContent='اضغط CALCULER لعرضها';
+    hideError();
+    halfDaysEl.focus();
+  }
+
+  document.getElementById('calcBtn').addEventListener('click', calculate);
+  document.getElementById('clearBtn').addEventListener('click', clearAll);
+  document.getElementById('resetTop').addEventListener('click', clearAll);
+
+  [halfDaysEl, studentsEl, absencesEl].forEach(function(el){
+    el.addEventListener('keydown', function(e){ if(e.key==='Enter'){ calculate(); } });
+    el.addEventListener('input', hideError);
+  });
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
