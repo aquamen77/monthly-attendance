@@ -36,7 +36,6 @@ header .subtitle{margin-top:2px;font-size:18px;font-weight:700;color:#FFEDD5}
 .dots{display:flex;justify-content:center;gap:10px;padding:16px 0 4px}
 .dot{width:12px;height:12px;border-radius:50%;background:#FED7AA}
 .dot.on{background:var(--coral)}
-.step-label{text-align:center;color:var(--muted);font-weight:700;margin-bottom:8px}
 main{padding:10px 20px calc(24px + env(safe-area-inset-bottom));flex:1}
 .page{display:none}
 .page.active{display:block;animation:fade .25s ease}
@@ -90,9 +89,22 @@ td.pres{font-weight:900;color:var(--teal);direction:ltr}
 .mini.edit{background:var(--soft);color:var(--ink)}
 .mini.del{background:#FEF2F2;color:var(--danger)}
 .scroll-hint{text-align:center;color:var(--muted);font-weight:800;margin-top:10px}
+
+/* compact one-screen pages 3 and 4 */
+#page3 label{margin:10px 2px 6px;font-size:17px}
+#page3 input,#page3 select{min-height:48px;font-size:20px;padding:6px 12px}
+#page3 .group{margin-top:12px;padding:2px 14px 12px}
+#page3 .group-head{margin-top:6px}
+#page3 .two label{margin-top:8px}
+#page3 .total-box{margin-top:12px;padding:10px}
+#page3 .btn{margin-top:12px;min-height:54px;font-size:19px}
+#page4 .table-scroll{margin-top:6px;max-height:calc(100dvh - 340px);min-height:280px}
+#page4 .scroll-hint{margin-top:8px}
+#page4 .btn{margin-top:12px;min-height:54px}
+.btn-clear{background:#FEF2F2;color:var(--danger)}
 @media print{
   body{background:#fff;padding:0}.app{box-shadow:none;margin:0;max-width:none;border-radius:0}
-  header,.dots,.step-label,.no-print{display:none!important}
+  header,.dots,.no-print{display:none!important}
   .table-scroll{overflow:visible;max-height:none;border:1px solid #000}
   table{min-width:0;font-size:12px}
   th{position:static}td.month,th.month{position:static}
@@ -106,7 +118,6 @@ td.pres{font-weight:900;color:var(--teal);direction:ltr}
     <div class="subtitle" id="subtitle">إدخال المعطيات</div>
   </header>
   <div class="dots" id="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-  <div class="step-label" id="stepLabel">الصفحة الأولى من أربع</div>
   <main>
     <!-- Page 1 -->
     <section class="page active" id="page1">
@@ -118,7 +129,10 @@ td.pres{font-weight:900;color:var(--teal);direction:ltr}
       <input id="absences" inputmode="decimal" placeholder="مثال: 18">
       <div class="error" id="error1"></div>
       <button class="btn btn-primary" id="calcBtn">حساب</button>
-      <button class="btn btn-soft" id="goTableBtn">عرض جدول السنة المحفوظ</button>
+      <div class="btn-row">
+        <button class="btn btn-soft" id="goTableBtn">عرض جدول السنة</button>
+        <button class="btn btn-clear" id="clearBtn">مسح المعطيات</button>
+      </div>
       <p class="hint">الأشهر المحفوظة تبقى على هذا الهاتف حتى بعد إغلاق التطبيق.</p>
     </section>
 
@@ -164,8 +178,10 @@ td.pres{font-weight:900;color:var(--teal);direction:ltr}
 
       <div class="total-box" id="regTotalBox">الجميع: 0</div>
       <div class="error" id="error3"></div>
-      <button class="btn btn-primary" id="confirmSaveBtn">حفظ وعرض الجدول</button>
-      <button class="btn btn-soft" id="back2Btn">رجوع إلى النتائج</button>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="confirmSaveBtn">حفظ وعرض الجدول</button>
+        <button class="btn btn-soft" id="back2Btn">رجوع</button>
+      </div>
     </section>
 
     <!-- Page 4 -->
@@ -185,7 +201,6 @@ var MONTHS = ["شتنبر","أكتوبر","نونبر","دجنبر","يناير"
 var STORE_KEY = "monthlyAttendanceYearV1";
 var current = null; // {halfDays, students, absences, totalStudy, totalPresence, percent}
 var subtitles = ["إدخال المعطيات","النتائج","التلاميذ المسجلون","جدول السنة الكاملة"];
-var stepLabels = ["الصفحة الأولى من أربع","الصفحة الثانية من أربع","الصفحة الثالثة من أربع","الصفحة الرابعة من أربع"];
 
 function $(id){ return document.getElementById(id); }
 function normalizeNum(v){
@@ -208,7 +223,6 @@ function goPage(n){
   var dots=$("dots").children;
   for(var j=0;j<4;j++){ dots[j].classList.toggle("on", j<n); }
   $("subtitle").textContent=subtitles[n-1];
-  $("stepLabel").textContent=stepLabels[n-1];
   $("app").classList.toggle("wide", n===4);
   window.scrollTo(0,0);
 }
@@ -377,6 +391,10 @@ MONTHS.forEach(function(m){
   var o=document.createElement("option"); o.value=m; o.textContent=m; $("monthSel").appendChild(o);
 });
 $("calcBtn").addEventListener("click",function(){ if(calculate()) goPage(2); });
+$("clearBtn").addEventListener("click",function(){
+  $("halfDays").value=""; $("students").value=""; $("absences").value="";
+  hideError("error1"); current=null; $("halfDays").focus();
+});
 $("back1Btn").addEventListener("click",function(){ goPage(1); });
 $("saveBtn").addEventListener("click",function(){ updateRegTotals(); goPage(3); });
 $("back2Btn").addEventListener("click",function(){ goPage(2); });
